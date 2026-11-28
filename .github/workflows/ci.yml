@@ -9,9 +9,19 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lint:
+  ci:
+    name: ${{ matrix.task }}
     runs-on: ubuntu-24.04
+    strategy:
+      # Lint and test run in parallel; a failure in either cancels the other.
+      fail-fast: true
+      matrix:
+        task: [lint, test]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -29,33 +39,15 @@ jobs:
           restore-keys: |
             composer-${{ runner.os }}-
 
-      - name: Install Dependencies
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+      - name: Install Composer Dependencies
+        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --classmap-authoritative
 
       - name: Run Pint
+        if: matrix.task == 'lint'
         run: vendor/bin/pint --test
 
-  test:
-    needs: lint
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-
-      - name: Cache Composer dependencies
-        uses: actions/cache@v6
-        with:
-          path: vendor
-          key: composer-${{ runner.os }}-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            composer-${{ runner.os }}-
-
       - name: Cache NPM dependencies
+        if: matrix.task == 'test'
         uses: actions/cache@v6
         with:
           path: ~/.npm
@@ -63,22 +55,19 @@ jobs:
           restore-keys: |
             npm-${{ runner.os }}-
 
-      - name: Create SQLite Database
+      - name: Build Frontend Assets
+        if: matrix.task == 'test'
+        run: npm ci --no-audit && npm run build
+
+      - name: Prepare Environment
+        if: matrix.task == 'test'
         run: |
           touch database/database.sqlite
-
-      - name: Install Dependencies
-        run: |
-          composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --classmap-authoritative
-          npm ci --no-audit && npm run build
-
-      - name: Copy Environment File
-        run: cp .env.ci .env
-
-      - name: Generate App Key
-        run: php artisan key:generate --quiet
+          cp .env.ci .env
+          php artisan key:generate --quiet
 
       - name: Run Tests
+        if: matrix.task == 'test'
         run: php artisan test
         env:
           DB_CONNECTION: sqlite
