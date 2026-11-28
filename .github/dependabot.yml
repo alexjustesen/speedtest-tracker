@@ -5,7 +5,48 @@ updates:
     schedule:
       interval: "monthly"
       day: "thursday"
+    # Disable version updates; only security updates will open pull requests.
+    open-pull-requests-limit: 0
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     labels:
       - "dependencies"
     commit-message:
       prefix: "gh actions"
+
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "thursday"
+    # Disable version updates; only security updates will open pull requests.
+    open-pull-requests-limit: 0
+    groups:
+      composer-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "composer"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "thursday"
+    # Disable version updates; only security updates will open pull requests.
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "npm"
