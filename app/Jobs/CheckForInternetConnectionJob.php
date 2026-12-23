@@ -53,7 +53,7 @@ class CheckForInternetConnectionJob implements ShouldQueue
             return;
         }
 
-        Log::debug('Pinged failed, falling back to HTTP connectivity check');
+        Log::debug('Ping failed, falling back to HTTP connectivity check');
 
         // Ping either failed or was unavailable — attempt an HTTP fallback.
         if ($this->httpFallbackSucceeds()) {
@@ -62,7 +62,7 @@ class CheckForInternetConnectionJob implements ShouldQueue
 
         $message = $ping === null
             ? 'Ping command is unavailable and HTTP fallback also failed.'
-            : sprintf('Failed to connected to hostname "%s". Error received "%s". HTTP fallback also failed.', $ping->getHost(), $ping->error()?->value);
+            : sprintf('Failed to connect to hostname "%s". Error received "%s". HTTP fallback also failed.', $ping->getHost(), $ping->error()?->value);
 
         $this->result->update([
             'data->type' => 'log',
