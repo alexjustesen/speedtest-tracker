@@ -48,6 +48,7 @@ class Actions extends Component implements HasActions, HasForms
                             __('results.closest_servers') => GetOoklaSpeedtestServers::run(),
                         ]);
                     })
+                    ->disableOptionWhen(fn (mixed $value): bool => $value === 'error')
                     ->searchable(),
             ])
             ->action(function (array $data) {
@@ -72,7 +73,7 @@ class Actions extends Component implements HasActions, HasForms
             ->label(__('results.speedtest'))
             ->icon('tabler-rocket')
             ->iconPosition(IconPosition::Before)
-            ->hidden(! Auth::check() && Auth::user()->is_admin)
+            ->visible(fn (): bool => Auth::user()?->is_admin ?? false)
             ->extraAttributes([
                 'id' => 'speedtestAction',
             ]);
