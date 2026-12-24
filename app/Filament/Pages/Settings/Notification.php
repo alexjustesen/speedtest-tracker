@@ -16,7 +16,6 @@ use App\Actions\Notifications\SendWebhookTestNotification;
 use App\Rules\AppriseScheme;
 use App\Rules\ContainsString;
 use App\Settings\NotificationSettings;
-use CodeWithDennis\SimpleAlert\Components\SimpleAlert;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Repeater;
@@ -24,6 +23,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -73,6 +73,8 @@ class Notification extends SettingsPage
                         Tab::make(__('settings/notifications.database'))
                             ->icon(Heroicon::OutlinedCircleStack)
                             ->schema([
+                                $this->documentationCallout('database', __('settings/notifications.database_description')),
+
                                 Toggle::make('database_enabled')
                                     ->label(__('general.enable'))
                                     ->live(),
@@ -106,6 +108,8 @@ class Notification extends SettingsPage
                         Tab::make(__('settings/notifications.mail'))
                             ->icon(Heroicon::OutlinedEnvelope)
                             ->schema([
+                                $this->documentationCallout('mail', __('settings/notifications.mail_description')),
+
                                 Toggle::make('mail_enabled')
                                     ->label(__('general.enable'))
                                     ->live(),
@@ -149,21 +153,7 @@ class Notification extends SettingsPage
                         Tab::make(__('settings/notifications.webhook'))
                             ->icon(Heroicon::OutlinedGlobeAlt)
                             ->schema([
-                                SimpleAlert::make('wehbook_info')
-                                    ->title(__('general.documentation'))
-                                    ->description(__('settings/notifications.webhook_hint_description'))
-                                    ->border()
-                                    ->info()
-                                    ->actions([
-                                        Action::make('webhook_docs')
-                                            ->label(__('general.view_documentation'))
-                                            ->icon('heroicon-m-arrow-long-right')
-                                            ->color('info')
-                                            ->link()
-                                            ->url('https://docs.speedtest-tracker.dev/settings/notifications/webhook')
-                                            ->openUrlInNewTab(),
-                                    ])
-                                    ->columnSpanFull(),
+                                $this->documentationCallout('webhook', __('settings/notifications.webhook_hint_description')),
 
                                 Toggle::make('webhook_enabled')
                                     ->label(__('general.enable'))
@@ -209,21 +199,7 @@ class Notification extends SettingsPage
                         Tab::make(__('settings/notifications.apprise'))
                             ->icon(Heroicon::CloudArrowUp)
                             ->schema([
-                                SimpleAlert::make('wehbook_info')
-                                    ->title(__('general.documentation'))
-                                    ->description(__('settings/notifications.apprise_hint_description'))
-                                    ->border()
-                                    ->info()
-                                    ->actions([
-                                        Action::make('webhook_docs')
-                                            ->label(__('general.view_documentation'))
-                                            ->icon('heroicon-m-arrow-long-right')
-                                            ->color('info')
-                                            ->link()
-                                            ->url('https://docs.speedtest-tracker.dev/settings/notifications/apprise')
-                                            ->openUrlInNewTab(),
-                                    ])
-                                    ->columnSpanFull(),
+                                $this->documentationCallout('apprise', __('settings/notifications.apprise_hint_description')),
 
                                 Toggle::make('apprise_enabled')
                                     ->label(__('settings/notifications.enable_apprise_notifications'))
@@ -294,10 +270,8 @@ class Notification extends SettingsPage
                     ->columnSpanFull(),
 
                 // ! DEPRECATED CHANNELS
-                SimpleAlert::make('deprecation_warning')
-                    ->title('Deprecated Notification Channels')
+                Callout::make('Deprecated Notification Channels')
                     ->description('The following notification channels are deprecated and will be removed in a future release!')
-                    ->border()
                     ->warning()
                     ->columnSpanFull(),
 
@@ -650,5 +624,22 @@ class Notification extends SettingsPage
                             ]),
                     ]),
             ]);
+    }
+
+    private function documentationCallout(string $channel, string $description): Callout
+    {
+        return Callout::make(__('general.documentation'))
+            ->description($description)
+            ->info()
+            ->actions([
+                Action::make("{$channel}_docs")
+                    ->label(__('general.view_documentation'))
+                    ->icon('heroicon-m-arrow-long-right')
+                    ->color('info')
+                    ->link()
+                    ->url("https://docs.speedtest-tracker.dev/settings/notifications/{$channel}")
+                    ->openUrlInNewTab(),
+            ])
+            ->columnSpanFull();
     }
 }
