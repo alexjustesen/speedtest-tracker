@@ -21,6 +21,7 @@ yarn-error.log
 /.nova
 /.phpunit.cache
 /.vscode
+/docs
 
 # AI and Boost assets
 /.agents
