@@ -2,10 +2,10 @@
 
 namespace App\Http\Middleware;
 
-use App\Helpers\Network;
 use App\Settings\DataIntegrationSettings;
 use Closure;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\IpUtils;
 use Symfony\Component\HttpFoundation\Response;
 
 class PrometheusAllowedIpMiddleware
@@ -25,17 +25,8 @@ class PrometheusAllowedIpMiddleware
             return $next($request);
         }
 
-        $clientIp = $request->ip();
-        $allowedIps = $this->settings->prometheus_allowed_ips;
-
-        foreach ($allowedIps as $allowedIp) {
-            if (str_contains($allowedIp, '/')) {
-                if (Network::ipInRange($clientIp, $allowedIp)) {
-                    return $next($request);
-                }
-            } elseif ($clientIp === $allowedIp) {
-                return $next($request);
-            }
+        if (IpUtils::checkIp((string) $request->ip(), $this->settings->prometheus_allowed_ips)) {
+            return $next($request);
         }
 
         abort(403);
