@@ -20,7 +20,7 @@
 		}
 	},
 	"remoteUser": "sail",
-	"postCreateCommand": "composer install && npm install && npm run build && touch database/database.sqlite && php artisan migrate:fresh --force"
+	"postCreateCommand": "sh .devcontainer/post-create.sh"
 	// "forwardPorts": [],
 	// "runServices": [],
 	// "shutdownAction": "none",
