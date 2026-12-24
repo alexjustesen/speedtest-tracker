@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9f8c9112cbf882ea18127d612b4345a5",
+    "content-hash": "9f11f9ceb5c7e72655adcbe8eb8cea2d",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -631,79 +631,6 @@
                 }
             ],
             "time": "2023-12-20T15:40:13+00:00"
-        },
-        {
-            "name": "codewithdennis/filament-simple-alert",
-            "version": "v4.0.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/CodeWithDennis/filament-simple-alert.git",
-                "reference": "ce0b4573c45fdf2a72a4f63f660a9f22f3a7688a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/CodeWithDennis/filament-simple-alert/zipball/ce0b4573c45fdf2a72a4f63f660a9f22f3a7688a",
-                "reference": "ce0b4573c45fdf2a72a4f63f660a9f22f3a7688a",
-                "shasum": ""
-            },
-            "require": {
-                "filament/filament": "^4.0|^5.0",
-                "php": "^8.1",
-                "spatie/laravel-package-tools": "^1.15.0"
-            },
-            "require-dev": {
-                "laravel/pint": "^1.16",
-                "nunomaduro/collision": "^7.9",
-                "orchestra/testbench": "^8.0",
-                "pestphp/pest": "^2.1",
-                "pestphp/pest-plugin-arch": "^2.0",
-                "pestphp/pest-plugin-laravel": "^2.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "aliases": {
-                        "SimpleAlert": "CodeWithDennis\\SimpleAlert\\Facades\\SimpleAlert"
-                    },
-                    "providers": [
-                        "CodeWithDennis\\SimpleAlert\\SimpleAlertServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "CodeWithDennis\\SimpleAlert\\": "src/",
-                    "CodeWithDennis\\SimpleAlert\\Database\\Factories\\": "database/factories/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "CodeWithDennis",
-                    "role": "Developer"
-                }
-            ],
-            "description": "A plugin for adding straightforward alerts to your filament pages",
-            "homepage": "https://github.com/codewithdennis/filament-simple-alert",
-            "keywords": [
-                "CodeWithDennis",
-                "filament-simple-alert",
-                "laravel"
-            ],
-            "support": {
-                "issues": "https://github.com/codewithdennis/filament-simple-alert/issues",
-                "source": "https://github.com/codewithdennis/filament-simple-alert"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/CodeWithDennis",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-01-27T13:26:28+00:00"
         },
         {
             "name": "composer/class-map-generator",
@@ -14525,5 +14452,5 @@
     "platform-overrides": {
         "php": "8.4"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
