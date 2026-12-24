@@ -59,15 +59,12 @@ jobs:
         if: matrix.task == 'test'
         run: npm ci --no-audit && npm run build
 
+      # Test environment (database, APP_KEY, drivers) is defined in phpunit.xml.
+      # An empty .env avoids phpdotenv warnings about a missing file.
       - name: Prepare Environment
         if: matrix.task == 'test'
-        run: |
-          touch database/database.sqlite
-          cp .env.ci .env
-          php artisan key:generate --quiet
+        run: touch .env
 
       - name: Run Tests
         if: matrix.task == 'test'
         run: php artisan test
-        env:
-          DB_CONNECTION: sqlite
