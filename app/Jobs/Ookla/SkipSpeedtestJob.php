@@ -3,6 +3,7 @@
 namespace App\Jobs\Ookla;
 
 use App\Actions\GetExternalIpAddress;
+use App\Actions\Ookla\CheckRateLimit;
 use App\Enums\ResultStatus;
 use App\Events\SpeedtestFailed;
 use App\Events\SpeedtestSkipped;
@@ -39,6 +40,24 @@ class SkipSpeedtestJob implements ShouldQueue
      */
     public function handle(): void
     {
+        /**
+         * Skip if the Ookla CLI is rate limited, running would only fail.
+         */
+        if ($rateLimitMessage = CheckRateLimit::run()) {
+            $this->result->update([
+                'data->type' => 'log',
+                'data->level' => 'error',
+                'data->message' => $rateLimitMessage,
+                'status' => ResultStatus::Skipped,
+            ]);
+
+            SpeedtestSkipped::dispatch($this->result);
+
+            $this->batch()->cancel();
+
+            return;
+        }
+
         /**
          * Skip if test is not scheduled or no IPs are configured to skip.
          */
