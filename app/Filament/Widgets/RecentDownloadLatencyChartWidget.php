@@ -27,7 +27,18 @@ class RecentDownloadLatencyChartWidget extends ChartWidget
     protected function getData(): array
     {
         $results = Result::query()
-            ->select(['id', 'data', 'created_at'])
+            ->select([
+                'id',
+                'created_at',
+                'data->download->latency->iqm as latency_iqm',
+                'data->download->latency->high as latency_high',
+                'data->download->latency->low as latency_low',
+            ])
+            ->withCasts([
+                'latency_iqm' => 'float',
+                'latency_high' => 'float',
+                'latency_low' => 'float',
+            ])
             ->where('status', '=', ResultStatus::Completed)
             ->where('created_at', '>=', $this->getFilterStartDate())
             ->orderBy('created_at')
@@ -37,7 +48,7 @@ class RecentDownloadLatencyChartWidget extends ChartWidget
             'datasets' => [
                 [
                     'label' => __('general.average_ms'),
-                    'data' => $results->map(fn ($item) => $item->download_latency_iqm),
+                    'data' => $results->map(fn ($item) => $item->latency_iqm),
                     'borderColor' => 'rgba(16, 185, 129)',
                     'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
                     'pointBackgroundColor' => 'rgba(16, 185, 129)',
@@ -48,7 +59,7 @@ class RecentDownloadLatencyChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.high_ms'),
-                    'data' => $results->map(fn ($item) => $item->download_latency_high),
+                    'data' => $results->map(fn ($item) => $item->latency_high),
                     'borderColor' => 'rgba(14, 165, 233)',
                     'backgroundColor' => 'rgba(14, 165, 233, 0.1)',
                     'pointBackgroundColor' => 'rgba(14, 165, 233)',
@@ -59,7 +70,7 @@ class RecentDownloadLatencyChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.low_ms'),
-                    'data' => $results->map(fn ($item) => $item->download_latency_low),
+                    'data' => $results->map(fn ($item) => $item->latency_low),
                     'borderColor' => 'rgba(139, 92, 246)',
                     'backgroundColor' => 'rgba(139, 92, 246, 0.1)',
                     'pointBackgroundColor' => 'rgba(139, 92, 246)',
