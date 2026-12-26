@@ -6,9 +6,9 @@ return [
     /**
      * General settings.
      */
-    'build_date' => Carbon::parse('2026-12-25'),
+    'build_date' => Carbon::parse('2026-12-26'),
 
-    'build_version' => 'v1.16.0',
+    'build_version' => 'v1.16.1',
 
     'content_width' => env('CONTENT_WIDTH', '7xl'),
 
