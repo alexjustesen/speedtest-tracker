@@ -26,11 +26,30 @@ test('json error messages are extracted', function () {
         ->toBe('Configuration - Could not retrieve or read configuration (ConfigurationError)');
 });
 
-test('plain text rate limit error message is extracted', function () {
-    $exception = failedProcessException('', "[2026-11-02 02:24:05.521] [error] Limit reached:\n\nToo many requests received. You may run the Speedtest CLI on a single computer for personal, non-commercial use only. For commercial licensing, visit https://www.ookla.com/speedtest-embedded.\n");
+const RATE_LIMIT_ERROR_OUTPUT = "[2026-11-02 02:24:05.521] [error] Limit reached:\n\nToo many requests received. You may run the Speedtest CLI on a single computer for personal, non-commercial use only. For commercial licensing, visit https://www.ookla.com/speedtest-embedded.\n";
+
+test('plain text rate limit error returns the rate limit message', function () {
+    $exception = failedProcessException('', RATE_LIMIT_ERROR_OUTPUT);
 
     expect(Ookla::getErrorMessage($exception))
-        ->toBe('Limit reached: Too many requests received.');
+        ->toBe('Ookla rate limit reached: Too many requests received. Try running speedtests less often.');
+});
+
+test('rate limit message takes priority over json error messages', function () {
+    $exception = failedProcessException(
+        '{"type":"log","timestamp":"2026-11-02T02:24:05Z","message":"Configuration - Cannot retrieve configuration document (429)","level":"error"}'.PHP_EOL,
+        RATE_LIMIT_ERROR_OUTPUT,
+    );
+
+    expect(Ookla::getErrorMessage($exception))
+        ->toBe('Ookla rate limit reached: Too many requests received. Try running speedtests less often.');
+});
+
+test('other plain text error messages are extracted', function () {
+    $exception = failedProcessException('', "[2026-11-02 02:24:05.521] [error] Configuration - Could not retrieve or read configuration (ConfigurationError)\n");
+
+    expect(Ookla::getErrorMessage($exception))
+        ->toBe('Configuration - Could not retrieve or read configuration (ConfigurationError)');
 });
 
 test('unknown errors fall back to the generic message', function () {
