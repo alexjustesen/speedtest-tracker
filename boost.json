@@ -1,0 +1,28 @@
+{
+    "agents": [
+        "opencode",
+        "claude_code",
+        "codex",
+        "amp",
+        "antigravity",
+        "copilot"
+    ],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "packages": [
+        "filament/filament",
+        "lorisleiva/laravel-actions"
+    ],
+    "sail": true,
+    "skills": [
+        "infer-conventions",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "livewire-development",
+        "tailwindcss-development",
+        "filament-development",
+        "laravel-actions"
+    ]
+}
