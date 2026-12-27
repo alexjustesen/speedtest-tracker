@@ -8,7 +8,7 @@ return [
      */
     'build_date' => Carbon::parse('2026-12-27'),
 
-    'build_version' => 'v1.16.2',
+    'build_version' => 'v1.17.0',
 
     'content_width' => env('CONTENT_WIDTH', '7xl'),
 
