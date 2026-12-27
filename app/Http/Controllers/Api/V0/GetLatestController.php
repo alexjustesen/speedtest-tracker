@@ -8,6 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Result;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * @deprecated Use the /api/v1/results/latest endpoint instead.
+ */
 class GetLatestController extends Controller
 {
     /**
