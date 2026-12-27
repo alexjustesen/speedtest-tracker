@@ -343,7 +343,8 @@
                         "description": "The ID of the result",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "type": "integer",
+                            "minimum": 1
                         }
                     }
                 ],
@@ -389,7 +390,7 @@
                         }
                     },
                     "404": {
-                        "description": "Result not found",
+                        "description": "Result not found, or the ID is not a positive integer",
                         "content": {
                             "application/json": {
                                 "schema": {

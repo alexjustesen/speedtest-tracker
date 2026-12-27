@@ -130,7 +130,7 @@ class ResultsAnnotations
                 name: 'id',
                 in: 'path',
                 required: true,
-                schema: new OA\Schema(type: 'integer'),
+                schema: new OA\Schema(type: 'integer', minimum: 1),
                 description: 'The ID of the result'
             ),
         ],
@@ -157,7 +157,7 @@ class ResultsAnnotations
             ),
             new OA\Response(
                 response: Response::HTTP_NOT_FOUND,
-                description: 'Result not found',
+                description: 'Result not found, or the ID is not a positive integer',
                 content: new OA\JsonContent(ref: '#/components/schemas/NotFoundError')
             ),
         ]
