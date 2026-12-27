@@ -107,7 +107,7 @@ class ResultsAnnotations
             ),
             new OA\Response(
                 response: Response::HTTP_NOT_ACCEPTABLE,
-                description: 'Not Acceptable - Missing or invalid Accept header',
+                description: 'Not Acceptable - Accept header excludes application/json',
                 content: new OA\JsonContent(ref: '#/components/schemas/NotAcceptableError')
             ),
             new OA\Response(
@@ -152,7 +152,7 @@ class ResultsAnnotations
             ),
             new OA\Response(
                 response: Response::HTTP_NOT_ACCEPTABLE,
-                description: 'Not Acceptable - Missing or invalid Accept header',
+                description: 'Not Acceptable - Accept header excludes application/json',
                 content: new OA\JsonContent(ref: '#/components/schemas/NotAcceptableError')
             ),
             new OA\Response(
@@ -247,7 +247,7 @@ class ResultsAnnotations
             ),
             new OA\Response(
                 response: Response::HTTP_NOT_ACCEPTABLE,
-                description: 'Not Acceptable - Missing or invalid Accept header',
+                description: 'Not Acceptable - Accept header excludes application/json',
                 content: new OA\JsonContent(ref: '#/components/schemas/NotAcceptableError')
             ),
             new OA\Response(
