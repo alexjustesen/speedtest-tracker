@@ -41,7 +41,7 @@ Speedtest Tracker runs as a container, so you can deploy it anywhere you run Doc
 
 | Image | Status | Notes |
 | --- | --- | --- |
-| [`ghcr.io/alexjustesen/docker-speedtest-tracker`](https://github.com/alexjustesen/docker-speedtest-tracker) | **Recommended** | Official image built on [ServerSideUp's Docker PHP](https://serversideup.net/open-source/docker-php/). Supports `linux/amd64` and `linux/arm64`. Rebuilt on a schedule with patched base images. |
+| [`ghcr.io/alexjustesen/docker-speedtest-tracker`](https://github.com/alexjustesen/docker-speedtest-tracker) | **Recommended** | Official image for `linux/amd64` and `linux/arm64`. |
 | [`lscr.io/linuxserver/speedtest-tracker`](https://fleet.linuxserver.io/image?name=linuxserver/speedtest-tracker) | Alternative | Built and maintained by the LinuxServer.io community. |
 
 ## 🔎 Server Explorer
