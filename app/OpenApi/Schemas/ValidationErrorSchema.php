@@ -7,12 +7,22 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(
     schema: 'ValidationError',
     type: 'object',
-    description: 'Validation failed due to invalid server_id input',
+    description: 'The request failed validation',
     properties: [
         new OA\Property(
             property: 'message',
             type: 'string',
-            description: 'Validation failed due to invalid server_id input',
+            example: 'Validation failed.',
+        ),
+        new OA\Property(
+            property: 'errors',
+            type: 'object',
+            description: 'Validation error messages keyed by field name',
+            additionalProperties: new OA\AdditionalProperties(
+                type: 'array',
+                items: new OA\Items(type: 'string'),
+            ),
+            example: ['filter.start_at' => ['The filter.start at field must be a valid date.']],
         ),
     ]
 )]

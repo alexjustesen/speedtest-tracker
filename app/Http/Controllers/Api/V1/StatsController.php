@@ -31,11 +31,7 @@ class StatsController extends ApiController
         ]);
 
         if ($validator->fails()) {
-            return $this->sendResponse(
-                data: $validator->errors(),
-                message: 'Validation failed.',
-                code: 422
-            );
+            return $this->sendValidationError($validator->errors());
         }
 
         // Build the stats query

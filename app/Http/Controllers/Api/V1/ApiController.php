@@ -7,7 +7,9 @@ use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\MessageBag;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\Enums\FilterOperator;
 
@@ -43,29 +45,37 @@ abstract class ApiController
     }
 
     /**
-     * Send a response.
-     *
-     * @param  mixed  $data
-     * @param  array  $filters
-     * @param  string  $message
-     * @param  int  $code
-     * @return JsonResponse
+     * Send a response. The data key is only omitted when the data is null, so empty
+     * values such as an empty list or 0 are still returned.
      */
-    public static function sendResponse($data, $filters = [], $message = 'ok', $code = 200)
+    public static function sendResponse(mixed $data, string $message = 'ok', int $code = Response::HTTP_OK): JsonResponse
     {
-        $response = array_filter([
+        $response = [
             'data' => $data,
-            'filters' => $filters,
             'message' => $message,
-        ]);
+        ];
 
-        if (! empty($message)) {
-            $response['message'] = $message;
+        if ($data === null) {
+            unset($response['data']);
         }
 
         return response()->json(
             data: $response,
             status: $code,
+        );
+    }
+
+    /**
+     * Send a validation error response using Laravel's standard {message, errors} shape.
+     */
+    public static function sendValidationError(MessageBag $errors): JsonResponse
+    {
+        return response()->json(
+            data: [
+                'message' => 'Validation failed.',
+                'errors' => $errors,
+            ],
+            status: Response::HTTP_UNPROCESSABLE_ENTITY,
         );
     }
 

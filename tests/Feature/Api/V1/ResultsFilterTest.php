@@ -62,5 +62,8 @@ test('filter[end_at] with an explicit time is honored literally', function () {
 test('an invalid date filter returns a 422', function () {
     $response = $this->getJson('/api/v1/results?filter[start_at]=not-a-date');
 
-    $response->assertStatus(422);
+    $response->assertUnprocessable()
+        ->assertJsonPath('message', 'Validation failed.')
+        ->assertJsonValidationErrors(['filter.start_at' => 'must be a valid date'])
+        ->assertJsonMissingPath('data');
 });

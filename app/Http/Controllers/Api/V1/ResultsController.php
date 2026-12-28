@@ -32,11 +32,7 @@ class ResultsController extends ApiController
         ]);
 
         if ($validator->fails()) {
-            return $this->sendResponse(
-                data: $validator->errors(),
-                message: 'Validation failed.',
-                code: 422
-            );
+            return $this->sendValidationError($validator->errors());
         }
 
         $results = QueryBuilder::for(Result::class)
@@ -98,11 +94,7 @@ class ResultsController extends ApiController
         $validator = Validator::make($request->all(), $this->dateFilterValidationRules());
 
         if ($validator->fails()) {
-            return $this->sendResponse(
-                data: $validator->errors(),
-                message: 'Validation failed.',
-                code: 422
-            );
+            return $this->sendValidationError($validator->errors());
         }
 
         $result = QueryBuilder::for(Result::class)

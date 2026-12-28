@@ -24,5 +24,8 @@ test('stats aggregate only counts results within the start/end range', function 
 test('stats endpoint rejects an invalid date filter with a 422', function () {
     $response = $this->getJson('/api/v1/stats?filter[end_at]=not-a-date');
 
-    $response->assertStatus(422);
+    $response->assertUnprocessable()
+        ->assertJsonPath('message', 'Validation failed.')
+        ->assertJsonValidationErrors(['filter.end_at' => 'must be a valid date'])
+        ->assertJsonMissingPath('data');
 });
