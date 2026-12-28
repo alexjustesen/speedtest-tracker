@@ -70,7 +70,7 @@ class Notification extends SettingsPage
             ->components([
                 Tabs::make()
                     ->schema([
-                        Tab::make(__('settings/notifications.database'))
+                        $this->enabledBadge(Tab::make(__('settings/notifications.database')), 'database_enabled')
                             ->icon(Heroicon::OutlinedCircleStack)
                             ->schema([
                                 $this->documentationCallout('database', __('settings/notifications.database_description')),
@@ -105,7 +105,7 @@ class Notification extends SettingsPage
                                 // ...
                             ]),
 
-                        Tab::make(__('settings/notifications.mail'))
+                        $this->enabledBadge(Tab::make(__('settings/notifications.mail')), 'mail_enabled')
                             ->icon(Heroicon::OutlinedEnvelope)
                             ->schema([
                                 $this->documentationCallout('mail', __('settings/notifications.mail_description')),
@@ -150,7 +150,7 @@ class Notification extends SettingsPage
                                 // ...
                             ]),
 
-                        Tab::make(__('settings/notifications.webhook'))
+                        $this->enabledBadge(Tab::make(__('settings/notifications.webhook')), 'webhook_enabled')
                             ->icon(Heroicon::OutlinedGlobeAlt)
                             ->schema([
                                 $this->documentationCallout('webhook', __('settings/notifications.webhook_hint_description')),
@@ -196,7 +196,7 @@ class Notification extends SettingsPage
 
                                 // ...
                             ]),
-                        Tab::make(__('settings/notifications.apprise'))
+                        $this->enabledBadge(Tab::make(__('settings/notifications.apprise')), 'apprise_enabled')
                             ->icon(Heroicon::CloudArrowUp)
                             ->schema([
                                 $this->documentationCallout('apprise', __('settings/notifications.apprise_hint_description')),
@@ -270,23 +270,17 @@ class Notification extends SettingsPage
                     ->columnSpanFull(),
 
                 // ! DEPRECATED CHANNELS
-                Callout::make('Deprecated Notification Channels')
+                Section::make('Deprecated Notification Channels')
                     ->description('The following notification channels are deprecated and will be removed in a future release!')
-                    ->warning()
-                    ->columnSpanFull(),
-
-                Grid::make([
-                    'default' => 1,
-                    'md' => 3,
-                ])
-                    ->columnSpan('full')
+                    ->icon(Heroicon::OutlinedExclamationTriangle)
+                    ->iconColor('warning')
+                    ->collapsible()
+                    ->collapsed()
+                    ->columnSpanFull()
                     ->schema([
-                        Grid::make([
-                            'default' => 1,
-                        ])
-                            ->schema([
-                                Section::make('Pushover')
-                                    ->description('⚠️ Pushover is deprecated and will be removed in a future release.')
+                        Tabs::make('Deprecated channels')
+                            ->tabs([
+                                $this->enabledBadge(Tab::make('Pushover'), 'pushover_enabled')
                                     ->schema([
                                         Toggle::make('pushover_enabled')
                                             ->label('Enable Pushover webhook notifications')
@@ -337,12 +331,9 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('pushover_webhooks'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
+                                    ]),
 
-                                Section::make('Discord')
-                                    ->description('⚠️ Discord is deprecated and will be removed in a future release.')
+                                $this->enabledBadge(Tab::make('Discord'), 'discord_enabled')
                                     ->schema([
                                         Toggle::make('discord_enabled')
                                             ->label('Enable Discord webhook notifications')
@@ -380,12 +371,9 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('discord_webhooks'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
+                                    ]),
 
-                                Section::make('Gotify')
-                                    ->description('⚠️ Gotify is deprecated and will be removed in a future release.')
+                                $this->enabledBadge(Tab::make('Gotify'), 'gotify_enabled')
                                     ->schema([
                                         Toggle::make('gotify_enabled')
                                             ->label('Enable Gotify webhook notifications')
@@ -423,12 +411,9 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('gotify_webhooks'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
+                                    ]),
 
-                                Section::make('Slack')
-                                    ->description('⚠️ Slack is deprecated and will be removed in a future release.')
+                                $this->enabledBadge(Tab::make('Slack'), 'slack_enabled')
                                     ->schema([
                                         Toggle::make('slack_enabled')
                                             ->label('Enable Slack webhook notifications')
@@ -466,12 +451,9 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('slack_webhooks'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
+                                    ]),
 
-                                Section::make('Ntfy')
-                                    ->description('⚠️ Ntfy is deprecated and will be removed in a future release.')
+                                $this->enabledBadge(Tab::make('Ntfy'), 'ntfy_enabled')
                                     ->schema([
                                         Toggle::make('ntfy_enabled')
                                             ->label('Enable Ntfy webhook notifications')
@@ -523,12 +505,9 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('ntfy_webhooks'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
+                                    ]),
 
-                                Section::make('Healthcheck.io')
-                                    ->description('⚠️ Healthcheck.io is deprecated and will be removed in a future release.')
+                                $this->enabledBadge(Tab::make('Healthcheck.io'), 'healthcheck_enabled')
                                     ->schema([
                                         Toggle::make('healthcheck_enabled')
                                             ->label('Enable healthcheck.io webhook notifications')
@@ -567,12 +546,9 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('healthcheck_webhooks'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
+                                    ]),
 
-                                Section::make('Telegram')
-                                    ->description('⚠️ Telegram is deprecated and will be removed in a future release.')
+                                $this->enabledBadge(Tab::make('Telegram'), 'telegram_enabled')
                                     ->schema([
                                         Toggle::make('telegram_enabled')
                                             ->label('Enable telegram notifications')
@@ -615,15 +591,17 @@ class Notification extends SettingsPage
                                                         ->hidden(fn (Get $get) => ! count($get('telegram_recipients')) || blank(config('telegram.bot'))),
                                                 ]),
                                             ]),
-                                    ])
-                                    ->compact()
-                                    ->columnSpan('full'),
-                            ])
-                            ->columnSpan([
-                                'md' => 2,
+                                    ]),
                             ]),
                     ]),
             ]);
+    }
+
+    private function enabledBadge(Tab $tab, string $field): Tab
+    {
+        return $tab
+            ->badge(fn (Get $get): ?string => $get($field) ? __('general.enabled') : null)
+            ->badgeColor('success');
     }
 
     private function documentationCallout(string $channel, string $description): Callout
