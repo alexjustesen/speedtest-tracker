@@ -1224,11 +1224,26 @@
                 "type": "object"
             },
             "ValidationError": {
-                "description": "Validation failed due to invalid server_id input",
+                "description": "The request failed validation",
                 "properties": {
                     "message": {
-                        "description": "Validation failed due to invalid server_id input",
-                        "type": "string"
+                        "type": "string",
+                        "example": "Validation failed."
+                    },
+                    "errors": {
+                        "description": "Validation error messages keyed by field name",
+                        "type": "object",
+                        "example": {
+                            "filter.start_at": [
+                                "The filter.start at field must be a valid date."
+                            ]
+                        },
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
                     }
                 },
                 "type": "object"
