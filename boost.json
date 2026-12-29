@@ -20,6 +20,7 @@
         "infer-conventions",
         "laravel-best-practices",
         "testing-best-practices",
+        "mcp-development",
         "livewire-development",
         "tailwindcss-development",
         "filament-development",

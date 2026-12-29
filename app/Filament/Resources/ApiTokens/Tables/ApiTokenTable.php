@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ApiTokens\Tables;
 
+use App\Filament\Resources\ApiTokens\Schemas\ApiTokenForm;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -71,11 +72,7 @@ class ApiTokenTable
                 SelectFilter::make('abilities')
                     ->label(__('api_tokens.abilities'))
                     ->multiple()
-                    ->options([
-                        'results:read' => __('api_tokens.read_results'),
-                        'speedtests:run' => __('general.run_speedtest'),
-                        'ookla:list-servers' => __('general.list_servers'),
-                    ])
+                    ->options(ApiTokenForm::abilityOptions())
                     ->query(function (Builder $query, array $data): Builder {
                         foreach ($data['values'] ?? [] as $value) {
                             $query->whereJsonContains('abilities', $value);
