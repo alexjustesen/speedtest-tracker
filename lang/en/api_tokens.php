@@ -23,10 +23,12 @@ return [
 
     // Abilities/Permissions
     'abilities' => 'Abilities',
+    'api_ability' => 'API: :ability',
+    'mcp_ability' => 'MCP: :ability',
+    'api_and_mcp_ability' => 'API & MCP: :ability',
     'read_results' => 'Read results',
-    'read_results_description' => 'The token will have permission to read results and statistics.',
-    'run_speedtest_description' => 'The token will have permission to run speedtest.',
-    'list_servers_description' => 'The token will have permission to list servers.',
-    'mcp_read' => 'MCP server (read-only)',
-    'mcp_read_description' => 'The token will have permission to read results and statistics through the MCP server at /mcp. Also grant "List servers" to allow listing Ookla servers.',
+    'read_results_description' => 'The token will have permission to read results and statistics through the API.',
+    'run_speedtest_description' => 'The token will have permission to run speedtest through the API.',
+    'list_servers_description' => 'The token will have permission to list servers through the API, and through the MCP server when combined with "MCP: Read results".',
+    'mcp_read_description' => 'The token will have permission to read results and statistics through the read-only MCP server at /mcp.',
 ];
