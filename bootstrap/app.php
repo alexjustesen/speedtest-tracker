@@ -44,8 +44,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->throttleApi();
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        // API routes always respond with JSON, even when the client sends no Accept header.
+        // API and MCP routes always respond with JSON, even when the client sends no Accept header.
         $exceptions->shouldRenderJsonWhen(function (Request $request, Throwable $e) {
-            return $request->is('api/*') || $request->expectsJson();
+            return $request->is('api/*', 'mcp') || $request->expectsJson();
         });
     })->create();

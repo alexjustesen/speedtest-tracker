@@ -75,6 +75,7 @@ class ApiTokenTable
                         'results:read' => __('api_tokens.read_results'),
                         'speedtests:run' => __('general.run_speedtest'),
                         'ookla:list-servers' => __('general.list_servers'),
+                        'mcp:read' => __('api_tokens.mcp_read'),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         foreach ($data['values'] ?? [] as $value) {

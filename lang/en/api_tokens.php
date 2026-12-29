@@ -27,4 +27,6 @@ return [
     'read_results_description' => 'The token will have permission to read results and statistics.',
     'run_speedtest_description' => 'The token will have permission to run speedtest.',
     'list_servers_description' => 'The token will have permission to list servers.',
+    'mcp_read' => 'MCP server (read-only)',
+    'mcp_read_description' => 'The token will have permission to read results and statistics through the MCP server at /mcp. Also grant "List servers" to allow listing Ookla servers.',
 ];
