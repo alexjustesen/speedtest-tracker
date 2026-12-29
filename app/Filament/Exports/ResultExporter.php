@@ -2,6 +2,7 @@
 
 namespace App\Filament\Exports;
 
+use App\Enums\ResultStatus;
 use App\Models\Result;
 use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Actions\Exports\ExportColumn;
@@ -39,10 +40,21 @@ class ResultExporter extends Exporter
 
     protected static function generateDataColumns(): array
     {
+        // Failed and skipped results have different data than completed ones.
+        $samples = Result::query()
+            ->whereIn('id', Result::query()
+                ->selectRaw('min(id)')
+                ->whereNotNull('data')
+                ->whereIn('status', [ResultStatus::Completed, ResultStatus::Failed, ResultStatus::Skipped])
+                ->groupBy('status'))
+            ->orderBy('id')
+            ->get();
 
-        $sample = Result::query()->whereNotNull('data')->first()?->data ?? [];
+        $flattened = [];
 
-        $flattened = self::flatten($sample);
+        foreach ($samples as $sample) {
+            $flattened += self::flatten($sample->data);
+        }
 
         $columns = [];
 
