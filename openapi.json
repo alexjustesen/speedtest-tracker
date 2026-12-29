@@ -160,7 +160,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -247,7 +247,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -314,7 +314,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -343,7 +343,8 @@
                         "description": "The ID of the result",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "type": "integer",
+                            "minimum": 1
                         }
                     }
                 ],
@@ -379,7 +380,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -389,7 +390,7 @@
                         }
                     },
                     "404": {
-                        "description": "Result not found",
+                        "description": "Result not found, or the ID is not a positive integer",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -520,7 +521,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -605,7 +606,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -674,7 +675,7 @@
                         }
                     },
                     "406": {
-                        "description": "Not Acceptable - Missing or invalid Accept header",
+                        "description": "Not Acceptable - Accept header excludes application/json",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -700,7 +701,7 @@
                 "type": "object"
             },
             "NotAcceptableError": {
-                "description": "Error response when the Accept header is missing or invalid",
+                "description": "Error response when the Accept header excludes application/json",
                 "properties": {
                     "message": {
                         "type": "string",
@@ -708,7 +709,7 @@
                     },
                     "error": {
                         "type": "string",
-                        "example": "Unsupported Media Type"
+                        "example": "Not Acceptable"
                     }
                 },
                 "type": "object"
@@ -1223,11 +1224,26 @@
                 "type": "object"
             },
             "ValidationError": {
-                "description": "Validation failed due to invalid server_id input",
+                "description": "The request failed validation",
                 "properties": {
                     "message": {
-                        "description": "Validation failed due to invalid server_id input",
-                        "type": "string"
+                        "type": "string",
+                        "example": "Validation failed."
+                    },
+                    "errors": {
+                        "description": "Validation error messages keyed by field name",
+                        "type": "object",
+                        "example": {
+                            "filter.start_at": [
+                                "The filter.start at field must be a valid date."
+                            ]
+                        },
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
                     }
                 },
                 "type": "object"
@@ -1237,8 +1253,8 @@
             "AcceptHeader": {
                 "name": "Accept",
                 "in": "header",
-                "description": "Must be \"application/json\" - this API only accepts and returns JSON",
-                "required": true,
+                "description": "Optional. The API always responds with JSON. A missing header or \"*/*\" is accepted; a header that excludes application/json (for example \"text/html\") returns 406 Not Acceptable.",
+                "required": false,
                 "schema": {
                     "type": "string",
                     "default": "application/json"

@@ -24,27 +24,24 @@ class RecentJitterChartWidget extends ChartWidget
 
     protected ?string $pollingInterval = '60s';
 
-    public ?string $filter = null;
-
-    public function mount(): void
-    {
-        $this->filter = $this->filter ?? config('speedtest.default_chart_range', '24h');
-    }
-
     protected function getData(): array
     {
         $results = Result::query()
-            ->select(['id', 'status', 'data', 'created_at'])
+            ->select([
+                'id',
+                'status',
+                'created_at',
+                'data->download->latency->jitter as jitter_download',
+                'data->upload->latency->jitter as jitter_upload',
+                'data->ping->jitter as jitter_ping',
+            ])
+            ->withCasts([
+                'jitter_download' => 'float',
+                'jitter_upload' => 'float',
+                'jitter_ping' => 'float',
+            ])
             ->whereIn('status', [ResultStatus::Completed, ResultStatus::Failed])
-            ->when($this->filter === '24h', function ($query) {
-                $query->where('created_at', '>=', now()->subDay());
-            })
-            ->when($this->filter === 'week', function ($query) {
-                $query->where('created_at', '>=', now()->subWeek());
-            })
-            ->when($this->filter === 'month', function ($query) {
-                $query->where('created_at', '>=', now()->subMonth());
-            })
+            ->where('created_at', '>=', $this->getFilterStartDate())
             ->orderBy('created_at')
             ->get();
 
@@ -52,7 +49,7 @@ class RecentJitterChartWidget extends ChartWidget
             'datasets' => [
                 [
                     'label' => __('general.download_ms'),
-                    'data' => $results->map(fn ($item) => $item->download_jitter ?? ($item->status === ResultStatus::Failed ? 0 : null)),
+                    'data' => $results->map(fn ($item) => $item->jitter_download ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(14, 165, 233)',
                     'backgroundColor' => 'rgba(14, 165, 233, 0.1)',
                     'pointBackgroundColor' => 'rgba(14, 165, 233)',
@@ -63,7 +60,7 @@ class RecentJitterChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.upload_ms'),
-                    'data' => $results->map(fn ($item) => $item->upload_jitter ?? ($item->status === ResultStatus::Failed ? 0 : null)),
+                    'data' => $results->map(fn ($item) => $item->jitter_upload ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(139, 92, 246)',
                     'backgroundColor' => 'rgba(139, 92, 246, 0.1)',
                     'pointBackgroundColor' => 'rgba(139, 92, 246)',
@@ -74,7 +71,7 @@ class RecentJitterChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.ping_ms_label'),
-                    'data' => $results->map(fn ($item) => $item->ping_jitter ?? ($item->status === ResultStatus::Failed ? 0 : null)),
+                    'data' => $results->map(fn ($item) => $item->jitter_ping ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(16, 185, 129)',
                     'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
                     'pointBackgroundColor' => 'rgba(16, 185, 129)',

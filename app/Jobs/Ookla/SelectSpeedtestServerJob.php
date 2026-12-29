@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Ookla;
 
+use App\Actions\GetOoklaSpeedtestServers;
 use App\Models\Result;
 use Illuminate\Bus\Batchable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -9,8 +10,6 @@ use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\Process\Exception\ProcessFailedException;
-use Symfony\Component\Process\Process;
 
 class SelectSpeedtestServerJob implements ShouldQueue
 {
@@ -129,39 +128,19 @@ class SelectSpeedtestServerJob implements ShouldQueue
     }
 
     /**
-     * Get a list of servers.
+     * Get a list of servers from the Ookla servers API.
+     *
+     * The API is used instead of the CLI so selecting a server does not
+     * count towards the Ookla CLI rate limit.
+     *
+     * @return array<int, int>
      */
     private function listServers(): array
     {
-        $command = [
-            'speedtest',
-            '--accept-license',
-            '--accept-gdpr',
-            '--servers',
-            '--format=json',
-        ];
-
-        $process = new Process($command);
-
-        try {
-            $process->run();
-        } catch (ProcessFailedException $e) {
-            Log::error('Failed listing Ookla speedtest servers.', [
-                'error' => $e->getMessage(),
-            ]);
-
-            return [];
-        }
-
-        $servers = Arr::get(
-            array: json_decode($process->getOutput(), true),
-            key: 'servers',
-            default: [],
-        );
-
-        return collect($servers)->mapWithKeys(function (array $server) {
-            return [$server['id'] => $server['id']];
-        })->toArray();
+        return collect(GetOoklaSpeedtestServers::fetch())
+            ->filter(fn (mixed $server) => is_array($server) && isset($server['id']))
+            ->mapWithKeys(fn (array $server) => [(int) $server['id'] => (int) $server['id']])
+            ->toArray();
     }
 
     /**

@@ -22,6 +22,8 @@ describe('VacuumDatabase', function () {
     });
 
     it('runs PRAGMA optimize and VACUUM on a sqlite connection', function () {
+        $defaultConnection = config('database.default');
+
         Config::set('database.connections.sqlite_vacuum_test', [
             'driver' => 'sqlite',
             'database' => ':memory:',
@@ -29,7 +31,6 @@ describe('VacuumDatabase', function () {
             'foreign_key_constraints' => true,
         ]);
         Config::set('database.default', 'sqlite_vacuum_test');
-        DB::purge();
 
         $statements = [];
         DB::listen(function ($query) use (&$statements) {
@@ -38,7 +39,14 @@ describe('VacuumDatabase', function () {
 
         Log::spy();
 
-        VacuumDatabase::run();
+        try {
+            VacuumDatabase::run();
+        } finally {
+            // Restore the default connection so RefreshDatabase rolls back the transaction
+            // it opened on it, rather than leaving the shared in-memory PDO mid-transaction.
+            Config::set('database.default', $defaultConnection);
+            DB::purge('sqlite_vacuum_test');
+        }
 
         expect($statements)->toContain('PRAGMA optimize;');
         expect($statements)->toContain('VACUUM;');

@@ -42,5 +42,8 @@ test('an invalid date filter on latest returns a 422', function () {
 
     $response = $this->getJson('/api/v1/results/latest?filter[start_at]=not-a-date');
 
-    $response->assertUnprocessable();
+    $response->assertUnprocessable()
+        ->assertJsonPath('message', 'Validation failed.')
+        ->assertJsonValidationErrors(['filter.start_at' => 'must be a valid date'])
+        ->assertJsonMissingPath('data');
 });

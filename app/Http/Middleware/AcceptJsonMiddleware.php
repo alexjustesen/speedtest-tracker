@@ -20,7 +20,7 @@ class AcceptJsonMiddleware
         if (! $request->acceptsJson()) {
             return response()->json([
                 'message' => 'This endpoint only accepts JSON. Please include "Accept: application/json" in your request headers.',
-                'error' => 'Unsupported Media Type',
+                'error' => 'Not Acceptable',
             ], Response::HTTP_NOT_ACCEPTABLE);
         }
 

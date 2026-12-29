@@ -29,11 +29,7 @@ class SpeedtestController extends ApiController
         ]);
 
         if ($validator->fails()) {
-            return $this->sendResponse(
-                data: $validator->errors(),
-                message: 'Validation failed.',
-                code: Response::HTTP_UNPROCESSABLE_ENTITY,
-            );
+            return $this->sendValidationError($validator->errors());
         }
 
         $result = RunSpeedtestAction::run(

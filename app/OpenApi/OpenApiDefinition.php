@@ -23,9 +23,9 @@ use OpenApi\Attributes as OA;
                 parameter: 'AcceptHeader',
                 name: 'Accept',
                 in: 'header',
-                required: true,
+                required: false,
                 schema: new OA\Schema(type: 'string', default: 'application/json'),
-                description: 'Must be "application/json" - this API only accepts and returns JSON'
+                description: 'Optional. The API always responds with JSON. A missing header or "*/*" is accepted; a header that excludes application/json (for example "text/html") returns 406 Not Acceptable.'
             ),
         ]
     ),

@@ -6,7 +6,7 @@ use OpenApi\Attributes as OA;
 
 #[OA\Schema(
     schema: 'NotAcceptableError',
-    description: 'Error response when the Accept header is missing or invalid',
+    description: 'Error response when the Accept header excludes application/json',
     type: 'object',
     properties: [
         new OA\Property(
@@ -17,7 +17,7 @@ use OpenApi\Attributes as OA;
         new OA\Property(
             property: 'error',
             type: 'string',
-            example: 'Unsupported Media Type'
+            example: 'Not Acceptable'
         ),
     ]
 )]

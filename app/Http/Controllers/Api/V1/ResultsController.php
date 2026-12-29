@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Resources\V1\ResultResource;
 use App\Models\Result;
-use Http\Discovery\Exception\NotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
@@ -33,11 +32,7 @@ class ResultsController extends ApiController
         ]);
 
         if ($validator->fails()) {
-            return $this->sendResponse(
-                data: $validator->errors(),
-                message: 'Validation failed.',
-                code: 422
-            );
+            return $this->sendValidationError($validator->errors());
         }
 
         $results = QueryBuilder::for(Result::class)
@@ -58,7 +53,7 @@ class ResultsController extends ApiController
      * GET /results/{id}
      * Fetch a single result by ID.
      */
-    public function show(Request $request, int $id)
+    public function show(Request $request, string $id)
     {
         if ($request->user()->tokenCant('results:read')) {
             return $this->sendResponse(
@@ -67,12 +62,14 @@ class ResultsController extends ApiController
                 code: Response::HTTP_FORBIDDEN
             );
         }
-        $result = Result::findOr($id, function () {
-            self::throw(
-                e: new NotFoundException('Result not found.'),
-                code: 404
-            );
-        });
+
+        $resultId = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        $result = $resultId !== false ? Result::find($resultId) : null;
+
+        if ($result === null) {
+            abort(Response::HTTP_NOT_FOUND, 'Result not found.');
+        }
 
         return $this->sendResponse(
             data: new ResultResource($result)
@@ -97,11 +94,7 @@ class ResultsController extends ApiController
         $validator = Validator::make($request->all(), $this->dateFilterValidationRules());
 
         if ($validator->fails()) {
-            return $this->sendResponse(
-                data: $validator->errors(),
-                message: 'Validation failed.',
-                code: 422
-            );
+            return $this->sendValidationError($validator->errors());
         }
 
         $result = QueryBuilder::for(Result::class)

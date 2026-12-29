@@ -11,6 +11,7 @@ return [
 
     // Mail notifications
     'mail' => 'Mail',
+    'mail_description' => 'Notifications are emailed to the recipients below. Set up SMTP using the environment variables described in the documentation.',
     'recipients' => 'Recipients',
     'test_mail_channel' => 'Test mail channel',
 

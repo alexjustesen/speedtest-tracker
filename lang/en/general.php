@@ -17,6 +17,7 @@ return [
     'export' => 'Export',
     'actions' => 'Actions',
     'enable' => 'Enable',
+    'enabled' => 'Enabled',
     'yes' => 'Yes',
     'no' => 'No',
     'options' => 'Options',

@@ -29,7 +29,7 @@ class ResultExporter extends Exporter
             ExportColumn::make('healthy')->state(fn (Result $r) => $r->healthy ? 'Yes' : 'No'),
             ExportColumn::make('created_at'),
             ExportColumn::make('updated_at'),
-            ExportColumn::make('comments'),
+            ExportColumn::make('comments')->preventFormulaInjection(),
         ];
 
         $columns = array_merge($columns, self::generateDataColumns());
@@ -49,6 +49,7 @@ class ResultExporter extends Exporter
         foreach ($flattened as $key => $default) {
             $columns[] = ExportColumn::make($key)
                 ->label(str_replace('_', ' ', ucfirst($key)))
+                ->preventFormulaInjection()
                 ->state(function (Result $r) use ($key) {
                     $flattened = self::flatten($r->data ?? []);
 

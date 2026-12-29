@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if [ ! -f /var/www/html/vendor/autoload.php ]; then
+    echo "Waiting for Composer dependencies before starting Laravel."
+    while [ ! -f /var/www/html/vendor/autoload.php ]; do
+        sleep 1
+    done
+fi
+
+exec /usr/bin/php -d variables_order=EGPCS /var/www/html/artisan serve --host=0.0.0.0 --port=80

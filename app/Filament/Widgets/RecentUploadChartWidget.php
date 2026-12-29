@@ -26,29 +26,16 @@ class RecentUploadChartWidget extends ChartWidget
 
     protected ?string $pollingInterval = '60s';
 
-    public ?string $filter = null;
-
-    public function mount(): void
-    {
-        $this->filter = $this->filter ?? config('speedtest.default_chart_range', '24h');
-    }
-
     protected function getData(): array
     {
         $results = Result::query()
             ->select(['id', 'status', 'upload', 'created_at'])
             ->whereIn('status', [ResultStatus::Completed, ResultStatus::Failed])
-            ->when($this->filter === '24h', function ($query) {
-                $query->where('created_at', '>=', now()->subDay());
-            })
-            ->when($this->filter === 'week', function ($query) {
-                $query->where('created_at', '>=', now()->subWeek());
-            })
-            ->when($this->filter === 'month', function ($query) {
-                $query->where('created_at', '>=', now()->subMonth());
-            })
+            ->where('created_at', '>=', $this->getFilterStartDate())
             ->orderBy('created_at')
             ->get();
+
+        $completedResults = $results->where('status', ResultStatus::Completed);
 
         return [
             'datasets' => [
@@ -65,7 +52,7 @@ class RecentUploadChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.average'),
-                    'data' => array_fill(0, count($results), Average::averageUpload($results->where('status', ResultStatus::Completed))),
+                    'data' => array_fill(0, count($results), $completedResults->isNotEmpty() ? Average::averageUpload($completedResults) : null),
                     'borderColor' => 'rgb(243, 7, 6, 1)',
                     'pointBackgroundColor' => 'rgb(243, 7, 6, 1)',
                     'fill' => false,

@@ -103,6 +103,34 @@ describe('metrics endpoint', function () {
         $response->assertForbidden();
     });
 
+    test('allows access when IPv6 address is in CIDR range', function () {
+        app(DataIntegrationSettings::class)->fill([
+            'prometheus_enabled' => true,
+            'prometheus_allowed_ips' => ['2001:db8::/32'],
+        ])->save();
+
+        Result::factory()->create();
+
+        $response = $this->get('/prometheus', [
+            'REMOTE_ADDR' => '2001:db8::5',
+        ]);
+
+        $response->assertSuccessful();
+    });
+
+    test('denies access when IPv6 address is not in CIDR range', function () {
+        app(DataIntegrationSettings::class)->fill([
+            'prometheus_enabled' => true,
+            'prometheus_allowed_ips' => ['2001:db8::/32'],
+        ])->save();
+
+        $response = $this->get('/prometheus', [
+            'REMOTE_ADDR' => '2001:db9::5',
+        ]);
+
+        $response->assertForbidden();
+    });
+
     test('supports mixed IP addresses and CIDR ranges', function () {
         app(DataIntegrationSettings::class)->fill([
             'prometheus_enabled' => true,

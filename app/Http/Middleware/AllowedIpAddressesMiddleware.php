@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\IpUtils;
 use Symfony\Component\HttpFoundation\Response;
 
 class AllowedIpAddressesMiddleware
@@ -19,9 +20,9 @@ class AllowedIpAddressesMiddleware
             return $next($request);
         }
 
-        $allowedIps = explode(',', config('speedtest.allowed_ips'));
+        $allowedIps = array_filter(array_map(trim(...), explode(',', config('speedtest.allowed_ips'))));
 
-        return in_array($request->ip(), $allowedIps)
+        return IpUtils::checkIp((string) $request->ip(), $allowedIps)
             ? $next($request)
             : abort(403);
     }

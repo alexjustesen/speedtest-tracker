@@ -49,7 +49,7 @@ test('AcceptJsonMiddleware rejects requests with Accept: */json header', functio
 
     $content = json_decode($response->getContent(), true);
     expect($content['message'])->toBe('This endpoint only accepts JSON. Please include "Accept: application/json" in your request headers.');
-    expect($content['error'])->toBe('Unsupported Media Type');
+    expect($content['error'])->toBe('Not Acceptable');
 });
 
 test('AcceptJsonMiddleware accepts requests with Accept: application/* header', function () {
@@ -95,7 +95,7 @@ test('AcceptJsonMiddleware rejects requests with only non-JSON Accept headers', 
 
     $content = json_decode($response->getContent(), true);
     expect($content['message'])->toBe('This endpoint only accepts JSON. Please include "Accept: application/json" in your request headers.');
-    expect($content['error'])->toBe('Unsupported Media Type');
+    expect($content['error'])->toBe('Not Acceptable');
 });
 
 test('AcceptJsonMiddleware sets Content-Type header to application/json when not already set', function () {
@@ -141,7 +141,7 @@ test('AcceptJsonMiddleware rejects requests that only accept HTML', function () 
 
     $content = json_decode($response->getContent(), true);
     expect($content['message'])->toBe('This endpoint only accepts JSON. Please include "Accept: application/json" in your request headers.');
-    expect($content['error'])->toBe('Unsupported Media Type');
+    expect($content['error'])->toBe('Not Acceptable');
 });
 
 test('AcceptJsonMiddleware accepts requests with */* Accept header', function () {

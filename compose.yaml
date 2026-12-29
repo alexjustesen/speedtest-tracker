@@ -1,18 +1,18 @@
 services:
     laravel.test:
         build:
-            context: ./docker/8.4
+            context: ./docker/8.5
             dockerfile: Dockerfile
             args:
-                WWWGROUP: '${WWWGROUP}'
-        image: speedtest-tracker-8.4/app
+                WWWGROUP: '${WWWGROUP:-1000}'
+        image: speedtest-tracker-8.5/app
         extra_hosts:
             - 'host.docker.internal:host-gateway'
         ports:
             - '${APP_PORT:-80}:80'
             - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
         environment:
-            WWWUSER: '${WWWUSER}'
+            WWWUSER: '${WWWUSER:-1000}'
             LARAVEL_SAIL: 1
             XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
             XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
@@ -30,8 +30,8 @@ services:
             - '${FORWARD_DB_PORT:-5432}:5432'
         environment:
             PGPASSWORD: '${DB_PASSWORD:-secret}'
-            POSTGRES_DB: '${DB_DATABASE}'
-            POSTGRES_USER: '${DB_USERNAME}'
+            POSTGRES_DB: '${DB_DATABASE:-${DB_USERNAME:-postgres}}'
+            POSTGRES_USER: '${DB_USERNAME:-postgres}'
             POSTGRES_PASSWORD: '${DB_PASSWORD:-secret}'
         volumes:
             - 'sail-pgsql:/var/lib/postgresql/data'
@@ -39,14 +39,7 @@ services:
         networks:
             - sail
         healthcheck:
-            test:
-                - CMD
-                - pg_isready
-                - '-q'
-                - '-d'
-                - '${DB_DATABASE}'
-                - '-U'
-                - '${DB_USERNAME}'
+            test: ['CMD-SHELL', 'pg_isready -q -h 127.0.0.1 -d "$${POSTGRES_DB}" -U "$${POSTGRES_USER}"']
             retries: 3
             timeout: 5s
     mailpit:
@@ -65,13 +58,7 @@ services:
         networks:
             - sail
         healthcheck:
-            test:
-                - CMD
-                - 'wget'
-                - '--quiet'
-                - '--tries=1'
-                - '--spider'
-                - 'http://localhost:8000/health'
+            test: ['CMD', 'curl', '-fsS', '--max-time', '4', 'http://127.0.0.1:8000/status']
             retries: 3
             timeout: 5s
 networks:

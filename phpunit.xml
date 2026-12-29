@@ -19,12 +19,16 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
-        <!-- <env name="APP_MAINTENANCE_DRIVER" value="file"/> -->
-        <!-- <env name="CACHE_STORE" value="database"/> -->
-        <!-- <env name="DB_CONNECTION" value="sqlite"/> -->
-        <!-- <env name="DB_DATABASE" value=":memory:"/> -->
-        <!-- <env name="MAIL_MAILER" value="array"/> -->
-        <!-- <env name="QUEUE_CONNECTION" value="database"/> -->
-        <!-- <env name="SESSION_DRIVER" value="database"/> -->
+        <env name="APP_KEY" value="base64:1MIGrJ8Z43iIHFCzqxjrAInyKEUujYKNEFCJCVpG31s="/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="DB_URL" value=""/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
     </php>
 </phpunit>

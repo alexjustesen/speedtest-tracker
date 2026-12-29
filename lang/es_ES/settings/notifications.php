@@ -6,7 +6,7 @@ return [
 
     // Database notifications
     'database' => 'Base de datos',
-    'database_description' => 'Las notificaciones enviadas a este canal se mostrarán bajo el icono :belell: en el encabezado.',
+    'database_description' => 'Las notificaciones enviadas a este canal se mostrarán bajo el icono 🔔 en el encabezado.',
     'test_database_channel' => 'Probar canal de base de datos',
 
     // Mail notifications

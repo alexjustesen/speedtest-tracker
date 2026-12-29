@@ -21,16 +21,24 @@ yarn-error.log
 /.nova
 /.phpunit.cache
 /.vscode
+/docs
 
-# AI and Boost assets
+# AI and Boost assets (regenerate with `sail artisan boost:install` / `boost:update`)
 /.agents
+/.amp
 /.claude
+/.codex
 /.cursor
+/.factory
 /.github/copilot-instructions.md
 /.github/skills
+/.grok
+/.junie
+/.kiro
 /.mcp.json
 /.opencode
-/boost.json
+/.pi
+/.zed
 /AGENTS.md
 /CLAUDE.md
 /opencode.json
