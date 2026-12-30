@@ -2,7 +2,7 @@
 
 namespace App\Jobs\Influxdb\v2;
 
-use App\Actions\Influxdb\v2\BuildPointData;
+use App\Actions\Influxdb\BuildPointData;
 use App\Actions\Influxdb\v2\CreateClient;
 use App\Enums\ResultStatus;
 use App\Models\Result;

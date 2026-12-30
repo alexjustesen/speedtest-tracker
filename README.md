@@ -24,7 +24,7 @@
 - **Detailed Metrics**: Record download and upload speeds, ping, jitter, packet loss and more.
 - **Historical Data**: See trends and spot patterns or recurring problems.
 - **Notifications & Thresholds**: Get alerts through channels like Apprise, Telegram, email and webhooks when performance drops below your thresholds.
-- **Data Integrations**: Send results to InfluxDB v2 or have Prometheus scrape them.
+- **Data Integrations**: Send results to InfluxDB v2 or v3 or have Prometheus scrape them.
 - **REST API**: Read results and run tests from your own tools.
 - **Multi-Language Support**: Community translations through [Crowdin](https://crowdin.com/project/speedtest-tracker).
 

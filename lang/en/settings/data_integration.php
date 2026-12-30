@@ -16,6 +16,17 @@ return [
     'influxdb_v2_token' => 'Token',
     'influxdb_v2_verify_ssl' => 'Verify SSL',
 
+    // InfluxDB v3
+    'influxdb_v3' => 'InfluxDB v3',
+    'influxdb_v3_description' => 'When enabled, all new Speedtest results will also be sent to InfluxDB 3.',
+    'influxdb_v3_enabled' => 'Enable',
+    'influxdb_v3_url' => 'URL',
+    'influxdb_v3_url_placeholder' => 'http://your-influxdb-instance:8181',
+    'influxdb_v3_database' => 'Database',
+    'influxdb_v3_database_placeholder' => 'speedtest_tracker',
+    'influxdb_v3_token' => 'Token',
+    'influxdb_v3_verify_ssl' => 'Verify SSL',
+
     // Actions
     'test_connection' => 'Test connection',
     'starting_bulk_data_write_to_influxdb' => 'Starting bulk data write to InfluxDB',
