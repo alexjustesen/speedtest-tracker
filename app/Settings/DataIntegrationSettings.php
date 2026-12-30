@@ -43,6 +43,7 @@ class DataIntegrationSettings extends Settings
     public static function encrypted(): array
     {
         return [
+            'influxdb_v2_token',
             'influxdb_v3_token',
         ];
     }
