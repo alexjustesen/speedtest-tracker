@@ -29,6 +29,7 @@ class RecentUploadLatencyChartWidget extends ChartWidget
         $results = Result::query()
             ->select([
                 'id',
+                'status',
                 'created_at',
                 'data->upload->latency->iqm as latency_iqm',
                 'data->upload->latency->high as latency_high',
@@ -39,7 +40,7 @@ class RecentUploadLatencyChartWidget extends ChartWidget
                 'latency_high' => 'float',
                 'latency_low' => 'float',
             ])
-            ->where('status', '=', ResultStatus::Completed)
+            ->whereIn('status', [ResultStatus::Completed, ResultStatus::Failed])
             ->where('created_at', '>=', $this->getFilterStartDate())
             ->orderBy('created_at')
             ->get();
@@ -48,7 +49,7 @@ class RecentUploadLatencyChartWidget extends ChartWidget
             'datasets' => [
                 [
                     'label' => __('general.average_ms'),
-                    'data' => $results->map(fn ($item) => $item->latency_iqm),
+                    'data' => $results->map(fn ($item) => $item->latency_iqm ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(16, 185, 129)',
                     'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
                     'pointBackgroundColor' => 'rgba(16, 185, 129)',
@@ -59,7 +60,7 @@ class RecentUploadLatencyChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.high_ms'),
-                    'data' => $results->map(fn ($item) => $item->latency_high),
+                    'data' => $results->map(fn ($item) => $item->latency_high ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(14, 165, 233)',
                     'backgroundColor' => 'rgba(14, 165, 233, 0.1)',
                     'pointBackgroundColor' => 'rgba(14, 165, 233)',
@@ -70,7 +71,7 @@ class RecentUploadLatencyChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.low_ms'),
-                    'data' => $results->map(fn ($item) => $item->latency_low),
+                    'data' => $results->map(fn ($item) => $item->latency_low ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(139, 92, 246)',
                     'backgroundColor' => 'rgba(139, 92, 246, 0.1)',
                     'pointBackgroundColor' => 'rgba(139, 92, 246)',

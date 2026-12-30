@@ -29,17 +29,19 @@ class RecentUploadChartWidget extends ChartWidget
     protected function getData(): array
     {
         $results = Result::query()
-            ->select(['id', 'upload', 'created_at'])
-            ->where('status', '=', ResultStatus::Completed)
+            ->select(['id', 'status', 'upload', 'created_at'])
+            ->whereIn('status', [ResultStatus::Completed, ResultStatus::Failed])
             ->where('created_at', '>=', $this->getFilterStartDate())
             ->orderBy('created_at')
             ->get();
+
+        $completedResults = $results->where('status', ResultStatus::Completed);
 
         return [
             'datasets' => [
                 [
                     'label' => __('general.upload'),
-                    'data' => $results->map(fn ($item) => ! blank($item->upload) ? Number::bitsToMagnitude(bits: $item->upload_bits, precision: 2, magnitude: 'mbit') : null),
+                    'data' => $results->map(fn ($item) => ! blank($item->upload) ? Number::bitsToMagnitude(bits: $item->upload_bits, precision: 2, magnitude: 'mbit') : ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(139, 92, 246)',
                     'backgroundColor' => 'rgba(139, 92, 246, 0.1)',
                     'pointBackgroundColor' => 'rgba(139, 92, 246)',
@@ -50,7 +52,7 @@ class RecentUploadChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.average'),
-                    'data' => array_fill(0, count($results), Average::averageUpload($results)),
+                    'data' => array_fill(0, count($results), $completedResults->isNotEmpty() ? Average::averageUpload($completedResults) : null),
                     'borderColor' => 'rgb(243, 7, 6, 1)',
                     'pointBackgroundColor' => 'rgb(243, 7, 6, 1)',
                     'fill' => false,

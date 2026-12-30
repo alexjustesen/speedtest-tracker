@@ -29,6 +29,7 @@ class RecentJitterChartWidget extends ChartWidget
         $results = Result::query()
             ->select([
                 'id',
+                'status',
                 'created_at',
                 'data->download->latency->jitter as jitter_download',
                 'data->upload->latency->jitter as jitter_upload',
@@ -39,7 +40,7 @@ class RecentJitterChartWidget extends ChartWidget
                 'jitter_upload' => 'float',
                 'jitter_ping' => 'float',
             ])
-            ->where('status', '=', ResultStatus::Completed)
+            ->whereIn('status', [ResultStatus::Completed, ResultStatus::Failed])
             ->where('created_at', '>=', $this->getFilterStartDate())
             ->orderBy('created_at')
             ->get();
@@ -48,7 +49,7 @@ class RecentJitterChartWidget extends ChartWidget
             'datasets' => [
                 [
                     'label' => __('general.download_ms'),
-                    'data' => $results->map(fn ($item) => $item->jitter_download),
+                    'data' => $results->map(fn ($item) => $item->jitter_download ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(14, 165, 233)',
                     'backgroundColor' => 'rgba(14, 165, 233, 0.1)',
                     'pointBackgroundColor' => 'rgba(14, 165, 233)',
@@ -59,7 +60,7 @@ class RecentJitterChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.upload_ms'),
-                    'data' => $results->map(fn ($item) => $item->jitter_upload),
+                    'data' => $results->map(fn ($item) => $item->jitter_upload ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(139, 92, 246)',
                     'backgroundColor' => 'rgba(139, 92, 246, 0.1)',
                     'pointBackgroundColor' => 'rgba(139, 92, 246)',
@@ -70,7 +71,7 @@ class RecentJitterChartWidget extends ChartWidget
                 ],
                 [
                     'label' => __('general.ping_ms_label'),
-                    'data' => $results->map(fn ($item) => $item->jitter_ping),
+                    'data' => $results->map(fn ($item) => $item->jitter_ping ?? ($item->status === ResultStatus::Failed ? 0 : null)),
                     'borderColor' => 'rgba(16, 185, 129)',
                     'backgroundColor' => 'rgba(16, 185, 129, 0.1)',
                     'pointBackgroundColor' => 'rgba(16, 185, 129)',
