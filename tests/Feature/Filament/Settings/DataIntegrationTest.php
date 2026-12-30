@@ -14,6 +14,28 @@ beforeEach(function () {
     Filament::setCurrentPanel(Filament::getPanel('admin'));
 });
 
+it('stores the InfluxDB v2 token encrypted', function () {
+    Livewire::test(DataIntegration::class)
+        ->fillForm([
+            'influxdb_v2_enabled' => true,
+            'influxdb_v2_url' => 'http://influxdb:8086',
+            'influxdb_v2_org' => 'speedtest',
+            'influxdb_v2_bucket' => 'results',
+            'influxdb_v2_token' => 'secret-token',
+            'influxdb_v2_verify_ssl' => true,
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    $storedPayload = DB::table('settings')
+        ->where('group', 'dataintegration')
+        ->where('name', 'influxdb_v2_token')
+        ->value('payload');
+
+    expect($storedPayload)->not->toContain('secret-token')
+        ->and(app(DataIntegrationSettings::class)->influxdb_v2_token)->toBe('secret-token');
+});
+
 it('stores the InfluxDB v3 token encrypted', function () {
     Livewire::test(DataIntegration::class)
         ->fillForm([
