@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Influxdb\v2;
+namespace App\Actions\Influxdb;
 
 use App\Helpers\Bitrate;
 use App\Helpers\Number;

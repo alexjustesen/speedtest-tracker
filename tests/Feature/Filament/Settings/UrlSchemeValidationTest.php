@@ -47,6 +47,38 @@ it('rejects non-HTTP InfluxDB URL schemes', function (string $url) {
     'Gopher' => 'gopher://influxdb/results',
 ]);
 
+it('accepts HTTP and HTTPS InfluxDB v3 URLs, including container and loopback hosts', function (string $url) {
+    Livewire::test(DataIntegration::class)
+        ->fillForm([
+            'influxdb_v3_enabled' => true,
+            'influxdb_v3_url' => $url,
+            'influxdb_v3_database' => 'speedtest',
+            'influxdb_v3_token' => 'token',
+            'influxdb_v3_verify_ssl' => true,
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+})->with([
+    'HTTP container hostname' => 'http://influxdb:8181',
+    'HTTPS loopback address' => 'https://127.0.0.1:8181',
+]);
+
+it('rejects non-HTTP InfluxDB v3 URL schemes', function (string $url) {
+    Livewire::test(DataIntegration::class)
+        ->fillForm([
+            'influxdb_v3_enabled' => true,
+            'influxdb_v3_url' => $url,
+            'influxdb_v3_database' => 'speedtest',
+            'influxdb_v3_token' => 'token',
+        ])
+        ->call('save')
+        ->assertHasFormErrors(['influxdb_v3_url' => 'url']);
+})->with([
+    'FTP' => 'ftp://influxdb/results',
+    'file' => 'file:///var/lib/influxdb/results',
+    'Gopher' => 'gopher://influxdb/results',
+]);
+
 it('accepts HTTP and HTTPS URLs in every directly contacted notification form', function () {
     Livewire::test(Notification::class)
         ->fillForm([

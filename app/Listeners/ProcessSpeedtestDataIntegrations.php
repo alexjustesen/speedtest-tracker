@@ -4,7 +4,8 @@ namespace App\Listeners;
 
 use App\Events\SpeedtestCompleted;
 use App\Events\SpeedtestFailed;
-use App\Jobs\Influxdb\v2\WriteResult;
+use App\Jobs\Influxdb\v2\WriteResult as WriteInfluxdbV2Result;
+use App\Jobs\Influxdb\v3\WriteResult as WriteInfluxdbV3Result;
 use App\Settings\DataIntegrationSettings;
 use Illuminate\Support\Facades\Cache;
 
@@ -23,7 +24,11 @@ class ProcessSpeedtestDataIntegrations
     public function handle(SpeedtestCompleted|SpeedtestFailed $event): void
     {
         if ($this->settings->influxdb_v2_enabled) {
-            WriteResult::dispatch($event->result);
+            WriteInfluxdbV2Result::dispatch($event->result);
+        }
+
+        if ($this->settings->influxdb_v3_enabled) {
+            WriteInfluxdbV3Result::dispatch($event->result);
         }
 
         if ($this->settings->prometheus_enabled) {
