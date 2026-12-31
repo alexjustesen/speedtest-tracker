@@ -88,6 +88,15 @@ describe('forwarded prefix', function () {
         expect(parse_url($response->headers->get('Location'), PHP_URL_PATH))->toBe('/speedtest/admin/login');
     });
 
+    it('keeps the forwarded prefix when redirecting to the login page', function () {
+        $response = $this->get('/login', [
+            'REMOTE_ADDR' => '172.18.0.2',
+            'X-Forwarded-Prefix' => '/speedtest',
+        ]);
+
+        expect(parse_url($response->headers->get('Location'), PHP_URL_PATH))->toBe('/speedtest/admin/login');
+    });
+
     it('ignores the forwarded prefix from a client that is not a trusted proxy', function () {
         $response = $this->get('/admin', [
             'REMOTE_ADDR' => '198.51.100.7',
