@@ -20,6 +20,7 @@ class LogUntrustedProxyHeaders
         'X-Forwarded-Host',
         'X-Forwarded-Port',
         'X-Forwarded-Proto',
+        'X-Forwarded-Prefix',
     ];
 
     /**

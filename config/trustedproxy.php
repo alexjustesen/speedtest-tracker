@@ -4,7 +4,7 @@ return [
 
     /**
      * Reverse proxies allowed to set the X-Forwarded-* headers, which determine
-     * the client IP address, scheme, host and port of a request.
+     * the client IP address, scheme, host, port and path prefix of a request.
      *
      * Accepts a comma separated list of IP addresses and/or CIDR ranges, or:
      * - "private_ranges": private networks, loopback, link-local, CGNAT/Tailscale

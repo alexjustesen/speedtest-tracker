@@ -78,6 +78,26 @@ describe('forwarded scheme', function () {
     });
 });
 
+describe('forwarded prefix', function () {
+    it('generates URLs under the path prefix forwarded by a trusted proxy', function () {
+        $response = $this->get('/admin', [
+            'REMOTE_ADDR' => '172.18.0.2',
+            'X-Forwarded-Prefix' => '/speedtest',
+        ]);
+
+        expect(parse_url($response->headers->get('Location'), PHP_URL_PATH))->toBe('/speedtest/admin/login');
+    });
+
+    it('ignores the forwarded prefix from a client that is not a trusted proxy', function () {
+        $response = $this->get('/admin', [
+            'REMOTE_ADDR' => '198.51.100.7',
+            'X-Forwarded-Prefix' => '/speedtest',
+        ]);
+
+        expect(parse_url($response->headers->get('Location'), PHP_URL_PATH))->toBe('/admin/login');
+    });
+});
+
 describe('untrusted proxy warning', function () {
     it('logs a warning at most once an hour for forwarded headers from an untrusted proxy', function () {
         Log::spy();
