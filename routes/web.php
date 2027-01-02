@@ -27,7 +27,7 @@ Route::get('/prometheus', MetricsController::class)
 Route::view('/getting-started', 'getting-started')
     ->name('getting-started');
 
-Route::redirect('/login', '/admin/login')
+Route::get('/login', fn () => to_route('filament.admin.auth.login'))
     ->name('login');
 
 if (app()->isLocal()) {
