@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ResultStatus;
 use App\Filament\Exports\ResultExporter;
 use App\Models\Result;
 
@@ -35,3 +36,21 @@ it('escapes formula-leading characters in generated data columns', function () {
 
     expect($row)->toBe(['\'=HYPERLINK("https://attacker.example","click")', '-5']);
 });
+
+it('has columns for the data of both completed and failed results', function (array $statuses) {
+    $data = [
+        'completed' => ['ping' => ['latency' => 19.133], 'download' => ['bandwidth' => 115625000]],
+        'failed' => ['type' => 'log', 'level' => 'error', 'message' => 'Could not connect.'],
+    ];
+
+    foreach ($statuses as $status) {
+        Result::factory()->create(['status' => $status, 'data' => $data[$status->value]]);
+    }
+
+    $columns = array_map(fn ($column) => $column->getName(), ResultExporter::getColumns());
+
+    expect($columns)->toContain('ping_latency', 'download_bandwidth', 'message');
+})->with([
+    'failed first' => [[ResultStatus::Failed, ResultStatus::Completed]],
+    'completed first' => [[ResultStatus::Completed, ResultStatus::Failed]],
+]);
